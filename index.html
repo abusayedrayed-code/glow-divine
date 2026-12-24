@@ -5,7 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="Glow Divine — Saudi te thaka Bangladeshi der jonno Amazon Saudi deal, ar desher poribarer jonno Daraz BD deal. Skincare, Gadget, Fashion, Perfume, Home." />
-    <link rel="icon" href="data:," />
+    <link rel="icon" href="icon-192.png" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#0d2c52" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Glow Divine" />
+    <link rel="apple-touch-icon" href="icon-192.png" />
     <title>Glow Divine — Skincare, Gadget, Fashion &amp; Perfume Deals</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -439,6 +446,19 @@
         html { scroll-behavior: auto; }
         .btn { transition: none; }
       }
+
+      .bottom-nav{display:none}
+      .visitor{text-align:center;padding:18px 0 4px;color:var(--ink-soft);font-size:.85rem}
+      .visitor img{display:inline-block;height:22px}
+      #installBtn{display:none;margin:14px auto 0}
+      @media(max-width:760px){
+        body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+        .bottom-nav{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:50;
+          background:var(--deal-bg);border-radius:22px;box-shadow:0 12px 32px rgba(0,0,0,.28);padding:8px 4px}
+        .bottom-nav a{flex:1;text-align:center;color:var(--deal-ink);text-decoration:none;font-size:.72rem;font-weight:700;padding:4px 2px;border-radius:16px}
+        .bottom-nav a span{display:block;font-size:1.15rem;line-height:1.2}
+        .bottom-nav a:active{background:rgba(255,255,255,.14)}
+      }
     </style>
   </head>
   <body>
@@ -670,6 +690,10 @@
             <a href="https://www.instagram.com/dailydealsbdsa" target="_blank" rel="noopener">Instagram — @dailydealsbdsa</a>
           </div>
         </nav>
+      </div>
+      <div class="visitor">Visitor<br/>
+        <img src="https://hitscounter.dev/api/hit?url=https%3A%2F%2Fabusayedrayed-code.github.io%2Fglow-divine%2F&amp;label=Visitors&amp;icon=heart-fill&amp;color=%231d6fd1" alt="Visitor count" loading="lazy" />
+        <br/><button class="btn btn-rose" id="installBtn" type="button">📱 App Install Korun</button>
       </div>
     </footer>
 
@@ -1322,6 +1346,18 @@
         }
         render();
       })();
+    </script>
+    <nav class="bottom-nav" aria-label="App menu">
+      <a href="#"><span>🏠</span>Home</a>
+      <a href="#shop"><span>🛍️</span>Deal</a>
+      <a href="#faq"><span>❓</span>FAQ</a>
+      <a href="https://www.instagram.com/dailydealsbdsa" target="_blank" rel="noopener"><span>📸</span>Instagram</a>
+    </nav>
+    <script>
+      if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+      let deferredPrompt=null;
+      addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('installBtn');if(b)b.style.display='inline-block';});
+      document.addEventListener('click',async e=>{if(e.target&&e.target.id==='installBtn'&&deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;e.target.style.display='none';}});
     </script>
   </body>
 </html>
