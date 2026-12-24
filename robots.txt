@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abusayedrayed-code.github.io/glow-divine/sitemap.xml
